@@ -1828,22 +1828,34 @@ a {
     .site-page [data-reveal], .site-page [data-reveal].visible {
       opacity: 1; transform: none;
     }
-    [data-hero], [data-reveal], [data-cta], [data-anime-panel], [data-anime-float] {
+    [data-hero], [data-reveal], [data-cta], [data-anime-panel], [data-anime-float], [data-anime-play], [data-anime-dialog],
+    .site-page .page-hero .breadcrumb, .site-page .page-hero h1, .site-page .page-hero .hero-subtitle {
       transition-property: color, background, border-color, box-shadow, outline !important;
     }
     .site-page [data-anime-panel] { animation: none; }
+    html.ono-motion .bar-fill { transition: none !important; }
     html.ono-motion [data-hero]:not([data-motion-done]),
+    html.ono-motion .site-page .page-hero .breadcrumb:not([data-motion-done]),
+    html.ono-motion .site-page .page-hero h1:not([data-motion-done]),
+    html.ono-motion .site-page .page-hero .hero-subtitle:not([data-motion-done]),
     html.ono-motion .site-page [data-reveal]:not([data-motion-done]) {
       opacity: 0; transform: translateY(18px);
     }
     html.ono-motion [data-cta]:hover,
-    html.ono-motion [data-anime-float]:hover { transform: none; }
+    html.ono-motion [data-anime-float]:hover,
+    html.ono-motion .school-video-overlay:hover [data-anime-play] { transform: none; }
     @media (prefers-reduced-motion: reduce) {
-      html.ono-motion [data-hero], html.ono-motion .site-page [data-reveal] {
+      html.ono-motion [data-hero],
+      html.ono-motion .site-page .page-hero .breadcrumb,
+      html.ono-motion .site-page .page-hero h1,
+      html.ono-motion .site-page .page-hero .hero-subtitle,
+      html.ono-motion .site-page [data-reveal] {
         opacity: 1 !important; transform: none !important;
       }
       .site-page [data-cta], .site-page [data-reveal], .site-page [data-anime-float],
-      .site-page [data-anime-panel] { transition: none !important; animation: none !important; transform: none !important; }
+      .site-page [data-anime-panel], .site-page [data-anime-play], .site-page [data-anime-dialog] {
+        transition: none !important; animation: none !important; transform: none !important;
+      }
     }
   </style>
 </head>
@@ -2768,7 +2780,7 @@ a {
               class="school-video-overlay"
               aria-label="Putar video desain Ono Niha High School"
             >
-              <span class="school-video-play-circle" aria-hidden="true">
+              <span data-anime-play class="school-video-play-circle" aria-hidden="true">
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/>
                 </svg>
@@ -2783,30 +2795,30 @@ a {
               <p>Penunjuk gedung bergerak otomatis mengikuti kamera: <strong>Gedung Sekolah</strong> di bagian depan dan <strong>Gedung Asrama</strong> di bagian belakang.</p>
             </div>
             <div class="school-video-actions">
-              <button type="button" id="toggleVideoAnnotations" class="btn btn-outline btn-sm" aria-pressed="true">Sembunyikan Penanda</button>
-              <button type="button" id="fullscreenSchoolVideo" class="btn btn-outline btn-sm">Layar Penuh</button>
-              <button type="button" id="openDesignLightbox" class="btn btn-outline btn-sm">Lihat Gambar Desain</button>
-              <a href="#/fasilitas/asrama" class="btn btn-primary btn-sm">Lihat Kehidupan Asrama &darr;</a>
+              <button data-cta type="button" id="toggleVideoAnnotations" class="btn btn-outline btn-sm" aria-pressed="true">Sembunyikan Penanda</button>
+              <button data-cta type="button" id="fullscreenSchoolVideo" class="btn btn-outline btn-sm">Layar Penuh</button>
+              <button data-cta type="button" id="openDesignLightbox" class="btn btn-outline btn-sm">Lihat Gambar Desain</button>
+              <a data-cta href="#/fasilitas/asrama" class="btn btn-primary btn-sm">Lihat Kehidupan Asrama &darr;</a>
             </div>
           </div>
 
           <div class="video-highlights-grid">
-            <div class="video-highlight-item">
+            <div data-reveal class="video-highlight-item reveal">
               <span>Area 01</span>
               <h4>Gedung Belajar Utama</h4>
               <p>Ruang kelas, sarana riset, dan laboratorium proyek observasi di bagian depan kampus.</p>
             </div>
-            <div class="video-highlight-item">
+            <div data-reveal class="video-highlight-item reveal">
               <span>Area 02</span>
               <h4>Pendopo Budaya Nias</h4>
               <p>Ruang terbuka di halaman depan untuk dialog kritis bersama warga dan tokoh adat.</p>
             </div>
-            <div class="video-highlight-item">
+            <div data-reveal class="video-highlight-item reveal">
               <span>Area 03</span>
               <h4>Gedung Asrama Siswa</h4>
               <p>Hunian peserta didik di area belakang dengan lapangan hijau sebagai ruang komunal.</p>
             </div>
-            <div class="video-highlight-item">
+            <div data-reveal class="video-highlight-item reveal">
               <span>Area 04</span>
               <h4>Ekosistem Pesisir</h4>
               <p>Terhubung langsung dengan pantai Teluk Dalam sebagai ruang kelas terbuka berbasis alam.</p>
@@ -2817,7 +2829,7 @@ a {
     </section>
 
     <div id="designLightbox" class="design-lightbox" role="dialog" aria-modal="true" aria-labelledby="designLightboxTitle" hidden>
-      <div class="design-lightbox-dialog">
+      <div data-anime-dialog class="design-lightbox-dialog">
         <div class="design-lightbox-bar">
           <strong id="designLightboxTitle">Desain Kawasan Ono Niha High School — Teluk Dalam, Nias Selatan</strong>
           <button type="button" id="closeDesignLightbox" class="design-lightbox-close" aria-label="Tutup tampilan gambar desain">Tutup &times;</button>
@@ -3479,7 +3491,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   <script type="module" async onerror="window.onoAnimationGate?.fail()">
     import { animate, inView, stagger, hover, press } from 'https://cdn.jsdelivr.net/npm/motion@latest/+esm';
-    import { animate as animeAnimate } from 'https://cdn.jsdelivr.net/npm/animejs@4.5.0/+esm';
+    import { animate as animeAnimate, stagger as animeStagger } from 'https://cdn.jsdelivr.net/npm/animejs@4.5.0/+esm';
 
     const gate = window.onoAnimationGate;
     function initAnimations() {
@@ -3488,6 +3500,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const disposers = [], motionRuns = new Set(), animeRuns = new Set();
       const originals = new Map();
       const initialNumbers = new Map();
+      const initialWidths = new Map();
       const active = () => gate.state !== 'off';
       const visiblePage = el => !el.closest('.site-page')?.hidden;
       const remember = el => {
@@ -3524,13 +3537,14 @@ document.addEventListener('DOMContentLoaded', () => {
         animeRuns.forEach(run => { try { run.cancel(); } catch (_) {} });
         originals.forEach((_, el) => restore(el));
         initialNumbers.forEach((text, el) => { el.textContent = text; });
+        initialWidths.forEach((width, el) => { el.style.width = width; });
       };
       const safe = fn => (...args) => {
         if (!active()) return;
         try { return fn(...args); } catch (error) { console.warn('Animasi dinonaktifkan:', error); gate.fail(); }
       };
       try {
-        // Hero dan reveal hanya sekali; kelompokkan elemen yang masuk bersamaan.
+        // Hero beranda, hero sub-halaman, dan reveal dijalankan sekali dengan Motion.
         const show = (targets, duration, gap) => {
           targets = targets.filter(el => !el.hasAttribute('data-motion-done') && visiblePage(el));
           if (!targets.length) return;
@@ -3539,6 +3553,9 @@ document.addEventListener('DOMContentLoaded', () => {
             {duration, delay: stagger(gap), ease: [0.22, 1, 0.36, 1]}, true);
         };
         const hero = [...document.querySelectorAll('[data-hero]')];
+        const subPageHeroes = [...document.querySelectorAll('.site-page .page-hero')].map(section =>
+          [...section.querySelectorAll('.breadcrumb, h1, .hero-subtitle')]
+        );
         let queued = new Set(), frame = 0;
         const flush = safe(() => {
           frame = 0;
@@ -3566,7 +3583,7 @@ document.addEventListener('DOMContentLoaded', () => {
         document.addEventListener('focusin', focus);
         disposers.push(() => document.removeEventListener('focusin', focus));
 
-        // CTA: satu state untuk hover dan press agar tidak saling menimpa.
+        // CTA: satu state untuk hover dan press agar tidak saling menimpa (Motion spring).
         for (const el of document.querySelectorAll('[data-cta]')) {
           let over = false, down = false, run;
           const update = safe(() => {
@@ -3578,7 +3595,20 @@ document.addEventListener('DOMContentLoaded', () => {
           disposers.push(press(el, safe(() => { down = true; update(); return () => { down = false; update(); }; })));
         }
 
-        // Statistik aktual: hanya nilai numerik, format dan satuan dipertahankan.
+        // Umpan balik pegas halus pada kartu tab interaktif (Motion press).
+        for (const tab of document.querySelectorAll('.grad-tab-card')) {
+          let tabRun;
+          disposers.push(press(tab, safe(() => {
+            if (tabRun) tabRun.stop();
+            tabRun = runMotion(tab, {scale: 0.98}, {type: 'spring', stiffness: 480, damping: 28});
+            return safe(() => {
+              if (tabRun) tabRun.stop();
+              tabRun = runMotion(tab, {scale: 1}, {type: 'spring', stiffness: 420, damping: 24}, true);
+            });
+          })));
+        }
+
+        // Statistik aktual & grafik batang: sinkron dengan Anime.js.
         for (const el of document.querySelectorAll('[data-anime-count]')) {
           const original = el.textContent;
           initialNumbers.set(el, original);
@@ -3598,14 +3628,53 @@ document.addEventListener('DOMContentLoaded', () => {
           observer.observe(el); disposers.push(() => observer.disconnect());
         }
 
-        // Ikuti perubahan atribut hidden dari fungsi tab asli, tanpa menimpanya.
+        for (const bar of document.querySelectorAll('.bar-fill')) {
+          const originalWidth = bar.style.width;
+          if (!originalWidth) continue;
+          initialWidths.set(bar, originalWidth);
+          let barPlayed = false;
+          const observer = new IntersectionObserver(safe(entries => {
+            if (barPlayed || !visiblePage(bar) || !entries.some(entry => entry.isIntersecting)) return;
+            barPlayed = true; observer.disconnect();
+            bar.style.width = '0%';
+            runAnime(bar, {width: ['0%', originalWidth], duration: 1050, ease: 'outCubic',
+              onComplete: () => { bar.style.width = originalWidth; }});
+          }), {threshold: 0.1});
+          observer.observe(bar); disposers.push(() => observer.disconnect());
+        }
+
+        // Ikuti perubahan atribut hidden dari fungsi tab, modal, dan halaman tanpa menimpanya.
         const panels = [...document.querySelectorAll('[data-anime-panel]')];
         const states = new Map(panels.map(el => [el, !el.hidden && visiblePage(el)]));
         const panelRuns = new Map();
         const floatEl = document.querySelector('[data-anime-float]');
-        let floating;
+        const playCircle = document.querySelector('[data-anime-play]');
+        const videoStage = document.getElementById('schoolVideoStage');
+        const videoMarkers = [document.getElementById('markerAsrama'), document.getElementById('markerSekolah')].filter(Boolean);
+        const lightboxEl = document.getElementById('designLightbox');
+        const lightboxDialog = lightboxEl?.querySelector('[data-anime-dialog]');
+        let floating, playPulse, markersRun, dialogRun;
+        let wasLightboxOpen = Boolean(lightboxEl && !lightboxEl.hidden);
+        let markersShownOnce = false;
+
+        const animateMarkersIn = safe(() => {
+          if (!videoMarkers.length || !videoStage || videoStage.classList.contains('annotations-hidden')) return;
+          if (markersRun) { markersRun.cancel(); animeRuns.delete(markersRun); }
+          videoMarkers.forEach(remember);
+          markersRun = runAnime(videoMarkers, {
+            opacity: [0, 1],
+            duration: 520,
+            delay: animeStagger(140),
+            ease: 'outCubic',
+            onComplete: () => { markersRun = null; videoMarkers.forEach(restore); }
+          });
+        });
+
         const sync = safe(() => {
           if (hero.length && visiblePage(hero[0])) show(hero, 0.75, 0.12);
+          for (const group of subPageHeroes) {
+            if (group.length && visiblePage(group[0])) show(group, 0.62, 0.09);
+          }
           for (const el of panels) {
             const shown = !el.hidden && visiblePage(el), wasShown = states.get(el);
             states.set(el, shown);
@@ -3625,10 +3694,47 @@ document.addEventListener('DOMContentLoaded', () => {
           } else if (floating && !visiblePage(floatEl)) {
             floating.cancel(); animeRuns.delete(floating); floating = null; restore(floatEl);
           }
+          const playVisible = Boolean(playCircle && videoStage && visiblePage(playCircle) && !videoStage.classList.contains('is-playing'));
+          if (playVisible && !playPulse) {
+            remember(playCircle);
+            playPulse = runAnime(playCircle, {scale: [1, 1.06], duration: 1500, ease: 'inOutSine', alternate: true, loop: true});
+          } else if (playPulse && !playVisible) {
+            playPulse.cancel(); animeRuns.delete(playPulse); playPulse = null; restore(playCircle);
+          }
+          if (videoStage && visiblePage(videoStage) && !markersShownOnce) {
+            markersShownOnce = true;
+            animateMarkersIn();
+          }
+          if (lightboxEl && lightboxDialog) {
+            const isOpen = !lightboxEl.hidden && visiblePage(lightboxEl);
+            if (isOpen && !wasLightboxOpen) {
+              if (dialogRun) { dialogRun.cancel(); animeRuns.delete(dialogRun); }
+              remember(lightboxDialog);
+              dialogRun = runAnime(lightboxDialog, {
+                opacity: [0, 1], translateY: [14, 0], scale: [0.97, 1],
+                duration: 280, ease: 'outCubic',
+                onComplete: () => { dialogRun = null; restore(lightboxDialog); }
+              });
+            } else if (!isOpen && dialogRun) {
+              dialogRun.cancel(); animeRuns.delete(dialogRun); dialogRun = null; restore(lightboxDialog);
+            }
+            wasLightboxOpen = isOpen;
+          }
         });
         const tabsObserver = new MutationObserver(sync);
         document.querySelectorAll('.site-page').forEach(el => tabsObserver.observe(el, {attributes: true, subtree: true, attributeFilter: ['hidden']}));
         disposers.push(() => tabsObserver.disconnect());
+        if (videoStage) {
+          let wasHiddenMarkers = videoStage.classList.contains('annotations-hidden');
+          const stageObserver = new MutationObserver(safe(() => {
+            const isHiddenMarkers = videoStage.classList.contains('annotations-hidden');
+            if (wasHiddenMarkers && !isHiddenMarkers && visiblePage(videoStage)) animateMarkersIn();
+            wasHiddenMarkers = isHiddenMarkers;
+            sync();
+          }));
+          stageObserver.observe(videoStage, {attributes: true, attributeFilter: ['class']});
+          disposers.push(() => stageObserver.disconnect());
+        }
         sync();
         gate.ready();
       } catch (error) { console.warn('Animasi dinonaktifkan:', error); gate.fail(); }
