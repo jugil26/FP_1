@@ -2333,7 +2333,7 @@ a {
             <div data-anime-panel class="grad-detail-content is-active" id="panel-lapisan-1" role="tabpanel" aria-labelledby="lapisan-1" data-panel="lapisan-1">
               <h3>Lapisan 1: Kurikulum Nasional</h3>
               <p>
-                Fondasi akademik sesuai standar nasional (struktur <strong>Kurikulum Merdeka</strong>), mencakup Pendidikan Agama, Pancasila, Bahasa Indonesia, Bahasa Inggris, Matematika, IPA, IPS, Informatika, PJOK, dan Seni Budaya. Di kelas XI dan XII, peserta didik dapat memilih mata pelajaran sesuai minat dan rencana studi lanjutan.
+                Fondasi akademik sesuai standar nasional (struktur <strong>Kurikulum Merdeka</strong>), mencakup Pendidikan Agama, Pancasila, Bahasa Indonesia, Bahasa Inggris, Matematika, Biologi, Fisika, Kimia, Sejarah, Geografi, Ekonomi, Sosiologi, Informatika, PJOK, dan Seni Budaya. Di kelas XI dan XII, peserta didik dapat memilih mata pelajaran sesuai minat dan rencana studi lanjutan.
               </p>
               <div class="subject-pills" style="margin-top: 18px;">
                 <span class="pill">Pendidikan Agama</span>
@@ -2341,8 +2341,13 @@ a {
                 <span class="pill">Bahasa Indonesia</span>
                 <span class="pill">Bahasa Inggris</span>
                 <span class="pill">Matematika</span>
-                <span class="pill">IPA</span>
-                <span class="pill">IPS</span>
+                <span class="pill">Biologi</span>
+                <span class="pill">Fisika</span>
+                <span class="pill">Kimia</span>
+                <span class="pill">Sejarah</span>
+                <span class="pill">Geografi</span>
+                <span class="pill">Ekonomi</span>
+                <span class="pill">Sosiologi</span>
                 <span class="pill">Informatika</span>
                 <span class="pill">PJOK</span>
                 <span class="pill">Seni Budaya</span>
@@ -2797,8 +2802,11 @@ a {
             <div class="school-video-actions">
               <button data-cta type="button" id="toggleVideoAnnotations" class="btn btn-outline btn-sm" aria-pressed="true">Sembunyikan Penanda</button>
               <button data-cta type="button" id="fullscreenSchoolVideo" class="btn btn-outline btn-sm">Layar Penuh</button>
-              <button data-cta type="button" id="openDesignLightbox" class="btn btn-outline btn-sm">Lihat Gambar Desain</button>
+              <button data-cta type="button" id="openDesignLightbox" class="btn btn-primary btn-sm">Lihat Desain Sekolah</button>
               <button data-cta type="button" id="openUniformLightbox" class="btn btn-primary btn-sm">Lihat Desain Seragam</button>
+              <button data-cta type="button" id="openClassroomLightbox" class="btn btn-primary btn-sm">Lihat Ruang Kelas</button>
+              <button data-cta type="button" id="openLibraryLightbox" class="btn btn-primary btn-sm">Lihat Perpustakaan</button>
+              <button data-cta type="button" id="openDormLightbox" class="btn btn-primary btn-sm">Lihat Kamar Asrama</button>
             </div>
           </div>
 
@@ -2879,6 +2887,42 @@ a {
         </div>
         <div class="design-lightbox-body">
           <img src="Desain%20Seragam.jpeg" alt="Desain seragam batik khas Ono Niha High School bermotif Nias berwarna hijau dan emas dengan bawahan putih" class="design-lightbox-img">
+        </div>
+      </div>
+    </div>
+
+    <div id="classroomLightbox" class="design-lightbox" role="dialog" aria-modal="true" aria-labelledby="classroomLightboxTitle" hidden>
+      <div data-anime-dialog class="design-lightbox-dialog">
+        <div class="design-lightbox-bar">
+          <strong id="classroomLightboxTitle">Desain Ruang Kelas (Formasi Leter U) — Ono Niha High School</strong>
+          <button type="button" id="closeClassroomLightbox" class="design-lightbox-close" aria-label="Tutup tampilan desain ruang kelas">Tutup &times;</button>
+        </div>
+        <div class="design-lightbox-body">
+          <img src="Desain%20Ruang%20Kelas.jpg" alt="Desain ruang kelas Ono Niha High School dengan tempat duduk leter U, meja dan kursi guru tanpa podium, ukiran khas Nias, dan jendela menghadap pesisir" class="design-lightbox-img">
+        </div>
+      </div>
+    </div>
+
+    <div id="libraryLightbox" class="design-lightbox" role="dialog" aria-modal="true" aria-labelledby="libraryLightboxTitle" hidden>
+      <div data-anime-dialog class="design-lightbox-dialog">
+        <div class="design-lightbox-bar">
+          <strong id="libraryLightboxTitle">Desain Perpustakaan — Ono Niha High School</strong>
+          <button type="button" id="closeLibraryLightbox" class="design-lightbox-close" aria-label="Tutup tampilan desain perpustakaan">Tutup &times;</button>
+        </div>
+        <div class="design-lightbox-body">
+          <img src="Desain%20Perpustakaan.jpg" alt="Desain perpustakaan Ono Niha High School dengan rak buku kayu, meja belajar kelompok, bangku baca jendela pantai, dan peta Pulau Nias" class="design-lightbox-img">
+        </div>
+      </div>
+    </div>
+
+    <div id="dormLightbox" class="design-lightbox" role="dialog" aria-modal="true" aria-labelledby="dormLightboxTitle" hidden>
+      <div data-anime-dialog class="design-lightbox-dialog">
+        <div class="design-lightbox-bar">
+          <strong id="dormLightboxTitle">Desain Kamar Asrama (3&times;5 m) — Ono Niha High School</strong>
+          <button type="button" id="closeDormLightbox" class="design-lightbox-close" aria-label="Tutup tampilan desain kamar asrama">Tutup &times;</button>
+        </div>
+        <div class="design-lightbox-body">
+          <img src="Desain%20Kamar%20Asrama.jpg" alt="Desain kamar asrama Ono Niha High School berukuran 3x5 meter dengan 3 bunkbed bertingkat, 3 lemari kayu besar, dan jendela menghadap pesisir" class="design-lightbox-img">
         </div>
       </div>
     </div>
@@ -3168,6 +3212,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const uniformLightbox = document.getElementById('uniformLightbox');
   const openUniformLightboxBtn = document.getElementById('openUniformLightbox');
   const closeUniformLightboxBtn = document.getElementById('closeUniformLightbox');
+  const classroomLightbox = document.getElementById('classroomLightbox');
+  const openClassroomLightboxBtn = document.getElementById('openClassroomLightbox');
+  const closeClassroomLightboxBtn = document.getElementById('closeClassroomLightbox');
+  const libraryLightbox = document.getElementById('libraryLightbox');
+  const openLibraryLightboxBtn = document.getElementById('openLibraryLightbox');
+  const closeLibraryLightboxBtn = document.getElementById('closeLibraryLightbox');
+  const dormLightbox = document.getElementById('dormLightbox');
+  const openDormLightboxBtn = document.getElementById('openDormLightbox');
+  const closeDormLightboxBtn = document.getElementById('closeDormLightbox');
 
   const asramaLine = document.getElementById('asramaLine');
   const asramaPulse = document.getElementById('asramaPulse');
@@ -3249,7 +3302,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function closeDesignLightbox() {
     let closedAny = false;
-    [designLightbox, uniformLightbox].forEach(modal => {
+    [designLightbox, uniformLightbox, classroomLightbox, libraryLightbox, dormLightbox].forEach(modal => {
       if (modal && !modal.hidden) {
         modal.hidden = true;
         closedAny = true;
@@ -3339,6 +3392,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   bindLightbox(designLightbox, openDesignLightboxBtn, closeDesignLightboxBtn);
   bindLightbox(uniformLightbox, openUniformLightboxBtn, closeUniformLightboxBtn);
+  bindLightbox(classroomLightbox, openClassroomLightboxBtn, closeClassroomLightboxBtn);
+  bindLightbox(libraryLightbox, openLibraryLightboxBtn, closeLibraryLightboxBtn);
+  bindLightbox(dormLightbox, openDormLightboxBtn, closeDormLightboxBtn);
 
   function closeMobileMenu() {
     if (mobileDrawer) mobileDrawer.classList.remove('open');
